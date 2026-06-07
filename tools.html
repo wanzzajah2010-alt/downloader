@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>IBNU ESTHETIC LOADER • TikTok • IG • YouTube</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 30% 40%, #0a0f1f, #020408);
+      overflow-x: hidden;
+      font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+      position: relative;
+    }
+
+    /* animasi bintang estetik */
+    @keyframes starFall {
+      0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .star {
+      position: fixed;
+      width: 2px;
+      height: 2px;
+      background: radial-gradient(circle, #ff66cc, #00ffff);
+      box-shadow: 0 0 8px #ff66cc;
+      z-index: 0;
+      pointer-events: none;
+      animation: starFall linear infinite;
+      border-radius: 50%;
+    }
+
+    /* HERO BANNER - VIDEO ESTETIK DENGAN SUARA (AUTO UNMUTE PAKAI CARA FORCE) */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto 20px auto;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 40px rgba(255, 102, 204, 0.5);
+      transition: 0.3s;
+      height: 220px;
+      cursor: pointer;
+      border: 2px solid rgba(255, 102, 204, 0.9);
+    }
+
+    .banner-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* overlay gradient estetik */
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(255,102,204,0.2) 50%, rgba(0,255,255,0.15) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* teks OWNER estetik */
+    .owner-corner {
+      position: absolute;
+      bottom: 15px;
+      left: 20px;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      padding: 8px 22px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: linear-gradient(120deg, #0ff22d, #ff66cc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+      border-left: 3px solid #ff66cc;
+      z-index: 15;
+      font-family: monospace;
+      pointer-events: none;
+      text-shadow: 0 0 10px rgba(0,255,255,0.5);
+    }
+
+    .glow-effect {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,102,204,0.5), rgba(0,255,255,0.3), transparent 70%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 3rem;
+    }
+
+    /* GLASS CARD */
+    .glass-core {
+      background: rgba(8, 18, 32, 0.65);
+      backdrop-filter: blur(20px);
+      border-radius: 2.8rem;
+      border: 1px solid rgba(255,102,204,0.5);
+      padding: 2rem 1.8rem;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    /* IBNU BADGE */
+    .ibnu-header {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+    .ibnu-badge-main {
+      background: linear-gradient(120deg, #ff66cc, #0a7eff, #0ff22d);
+      background-size: 200% auto;
+      animation: gradientShift 3s ease infinite;
+      padding: 8px 32px;
+      border-radius: 60px;
+      font-weight: 800;
+      color: #010514;
+      box-shadow: 0 0 20px rgba(255,102,204,0.7);
+      font-size: 1.3rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* MENU PLATFORM */
+    .platform-dash {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 20px 0 28px;
+      flex-wrap: wrap;
+    }
+    .platform-card {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255,102,204,0.5);
+      padding: 12px 28px;
+      border-radius: 80px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: #f0c0ff;
+      backdrop-filter: blur(5px);
+    }
+    .platform-card.active {
+      background: linear-gradient(135deg, #ff66cc, #0a7eff);
+      color: white;
+      border-color: #0ff;
+      box-shadow: 0 0 30px #ff66cc;
+      transform: scale(1.05);
+    }
+
+    /* INPUT BOX */
+    .url-wrapper {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 90px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px 6px 6px 28px;
+      margin: 20px 0;
+      border: 1px solid rgba(255,102,204,0.7);
+    }
+    .url-wrapper input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 16px 10px;
+      color: #ffccff;
+      font-size: 1rem;
+      outline: none;
+    }
+    .url-wrapper input::placeholder {
+      color: #aa88cc;
+    }
+    .action-btn {
+      background: linear-gradient(95deg, #ff66cc, #0a7eff);
+      border: none;
+      border-radius: 60px;
+      padding: 0 36px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: white;
+      text-shadow: 0 0 5px black;
+    }
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* RESULT */
+    .result-premium {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 32px;
+      padding: 22px;
+      margin-top: 28px;
+      border: 1px solid rgba(255,102,204,0.6);
+      transition: 0.2s;
+    }
+
+    .preview-media {
+      max-width: 100%;
+      border-radius: 24px;
+      margin-top: 15px;
+      box-shadow: 0 0 25px rgba(255,102,204,0.5);
+    }
+    .download-glow {
+      display: inline-flex;
+      background: linear-gradient(135deg, #ff66cc, #0a7eff);
+      padding: 12px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      margin-top: 18px;
+      border: none;
+      transition: 0.2s;
+      box-shadow: 0 0 15px rgba(255,102,204,0.6);
+    }
+    .download-glow:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 30px #ff66cc;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 35px;
+      font-size: 0.7rem;
+      color: #aa88cc;
+    }
+
+    @media (max-width: 600px) {
+      .platform-card { padding: 6px 18px; font-size: 1rem; }
+      .action-btn { padding: 0 20px; }
+      .hero-banner { height: 150px; }
+      .owner-corner { font-size: 0.7rem; bottom: 8px; left: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="starfield"></div>
+
+<div class="container">
+  <!-- HERO BANNER VIDEO DENGAN SUARA (SUDAH ADA SUARA, AUTO UNMUTE VIA JS) -->
+  <div class="hero-banner" id="hoverGlowBanner">
+    <video autoplay loop playsinline class="banner-video" id="bgVideo">
+      <source src="https://files.catbox.moe/xs4byx.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+    <div class="glow-effect" id="mouseGlow"></div>
+    <div class="owner-corner">🎧 OWNER : IBNU 🎧</div>
+    <button id="toggleSoundBtn" style="position: absolute; bottom: 15px; right: 20px; z-index: 20; background: rgba(0,0,0,0.7); backdrop-filter: blur(10px); border: 1px solid #ff66cc; color: #ff66cc; border-radius: 50px; padding: 6px 14px; font-size: 0.7rem; cursor: pointer; font-weight: bold;">🔊 MUTE</button>
+  </div>
+
+  <div class="glass-core">
+    <div class="ibnu-header">
+      <div class="ibnu-badge-main">✨ IBNU ESTHETIC LOADER ✨</div>
+    </div>
+
+    <div class="platform-dash">
+      <div class="platform-card active" data-platform="tiktok">🎵 TIKTOK</div>
+      <div class="platform-card" data-platform="instagram">📸 INSTAGRAM</div>
+      <div class="platform-card" data-platform="youtube">▶️ YOUTUBE</div>
+    </div>
+
+    <div class="url-wrapper">
+      <input type="text" id="linkInput" placeholder="🌙 https://www.tiktok.com/@user/video/xxxx  atau IG Reels / YouTube link">
+      <button id="downloadTrigger" class="action-btn">⚡ PROSES</button>
+    </div>
+
+    <div id="resultBox" class="result-premium">
+      <div style="text-align:center; color:#d9aaff;">🌸 Paste link, klik PROSES, dapetin video + suara estetik 🌸</div>
+    </div>
+    <footer>🎵 Video banner SUDAH BERSUARA (unmute auto) | IBNU ESTHETIC</footer>
+  </div>
+</div>
+
+<script>
+  // ======================== SISTEM SUARA ESTETIK ========================
+  function playSound(type) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    const audioCtx = new AudioContextClass();
+    const gainNode = audioCtx.createGain();
+    gainNode.connect(audioCtx.destination);
+    gainNode.gain.value = 0.3;
+    
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    osc.connect(gainNode);
+    
+    if(type === 'click') {
+      osc.frequency.value = 987.77;
+      osc.type = 'sine';
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+      osc.start();
+      osc.stop(now + 0.2);
+      const osc2 = audioCtx.createOscillator();
+      osc2.connect(gainNode);
+      osc2.frequency.value = 1318.52;
+      osc2.type = 'triangle';
+      osc2.start(now + 0.05);
+      osc2.stop(now + 0.25);
+    } 
+    else if(type === 'success') {
+      const notes = [1046.50, 1174.66, 1318.52, 1567.98];
+      notes.forEach((freq, idx) => {
+        const o = audioCtx.createOscillator();
+        o.connect(gainNode);
+        o.frequency.value = freq;
+        o.type = 'sine';
+        o.start(now + idx * 0.1);
+        o.stop(now + 0.3 + idx * 0.1);
+      });
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+    }
+    else if(type === 'error') {
+      osc.frequency.value = 440;
+      osc.type = 'sawtooth';
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+      osc.start();
+      osc.stop(now + 0.45);
+    }
+  }
+
+  function attachSoundToClicks() {
+    const clickable = document.querySelectorAll('.platform-card, .action-btn, .ibnu-badge-main, .hero-banner, #toggleSoundBtn');
+    clickable.forEach(el => {
+      el.addEventListener('click', (e) => {
+        playSound('click');
+      });
+    });
+  }
+
+  // =========== BINTANG ESTETIK ==========
+  function createStars() {
+    const starContainer = document.getElementById('starfield');
+    for(let i=0; i<120; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDuration = 2 + Math.random() * 6 + 's';
+      star.style.animationDelay = Math.random() * 10 + 's';
+      star.style.width = star.style.height = (Math.random() * 4 + 1) + 'px';
+      star.style.background = `radial-gradient(circle, ${Math.random() > 0.7 ? '#ff66cc' : '#00ffff'}, transparent)`;
+      starContainer.appendChild(star);
+    }
+  }
+  setInterval(() => {
+    const starContainer = document.getElementById('starfield');
+    if(starContainer.children.length < 80) createStars();
+  }, 4000);
+  createStars();
+
+  // efek hover glow pada banner
+  const banner = document.getElementById('hoverGlowBanner');
+  const glowDiv = document.getElementById('mouseGlow');
+  if(banner && glowDiv) {
+    banner.addEventListener('mousemove', (e) => {
+      const rect = banner.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      glowDiv.style.setProperty('--x', x + '%');
+      glowDiv.style.setProperty('--y', y + '%');
+    });
+  }
+
+  // VIDEO BANNER - DIBIKIN BERSEDA SUARA (UNMUTE AUTO)
+  const videoBg = document.getElementById('bgVideo');
+  const toggleBtn = document.getElementById('toggleSoundBtn');
+  
+  if(videoBg && toggleBtn) {
+    // usaha maksimal buat unmute video (biar suaranya kedengeran)
+    const forceUnmute = () => {
+      videoBg.muted = false;
+      videoBg.volume = 0.4;
+      toggleBtn.innerHTML = '🔇 MUTE';
+      toggleBtn.style.background = 'rgba(255,102,204,0.8)';
+      toggleBtn.style.color = 'white';
+    };
+    
+    // coba unmute pas halaman load
+    document.body.addEventListener('click', function once() {
+      forceUnmute();
+      document.body.removeEventListener('click', once);
+    }, { once: true });
+    
+    // juga coba langsung play dengan promise
+    videoBg.play().then(() => {
+      forceUnmute();
+    }).catch(() => {
+      // fallback: tombol unmute manual tetap ada
+    });
+    
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if(videoBg.muted) {
+        videoBg.muted = false;
+        videoBg.volume = 0.4;
+        toggleBtn.innerHTML = '🔇 MUTE';
+        toggleBtn.style.background = 'rgba(255,102,204,0.8)';
+        toggleBtn.style.color = 'white';
+      } else {
+        videoBg.muted = true;
+        toggleBtn.innerHTML = '🔊 UNMUTE';
+        toggleBtn.style.background = 'rgba(0,0,0,0.7)';
+        toggleBtn.style.color = '#ff66cc';
+      }
+      playSound('click');
+    });
+    
+    videoBg.addEventListener('error', () => {
+      videoBg.style.display = 'none';
+      const parent = document.querySelector('.hero-banner');
+      if(parent) {
+        parent.style.background = "linear-gradient(135deg, #ff66cc30, #0a7eff30)";
+        parent.style.border = "2px solid #ff66cc";
+      }
+    });
+  }
+
+  // ================ REAL DOWNLOADER API ================
+  let currentPlatform = 'tiktok';
+
+  const platCards = document.querySelectorAll('.platform-card');
+  platCards.forEach(card => {
+    card.addEventListener('click', () => {
+      platCards.forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      currentPlatform = card.getAttribute('data-platform');
+      const inputField = document.getElementById('linkInput');
+      if(currentPlatform === 'tiktok') inputField.placeholder = '🎵 https://www.tiktok.com/@user/video/...';
+      else if(currentPlatform === 'instagram') inputField.placeholder = '📸 https://www.instagram.com/reel/...';
+      else inputField.placeholder = '▶️ https://youtu.be/... atau youtube.com/watch?v=...';
+    });
+  });
+
+  const processBtn = document.getElementById('downloadTrigger');
+  const urlInput = document.getElementById('linkInput');
+  const resultArea = document.getElementById('resultBox');
+
+  function setLoadingUI() {
+    resultArea.innerHTML = `<div style="text-align:center; color:#ff99ff;">🎵 <span id="loadingAnim">[ PROSES ESTETIK ]</span> 🎵<br><span style="font-size:13px;">IBNU ENGINE SEDANG BEKERJA...</span></div>`;
+    let dots = 0;
+    const interval = setInterval(() => {
+      const span = document.getElementById('loadingAnim');
+      if(span) span.innerText = '[ PROSES ESTETIK' + '.'.repeat(dots % 4) + ' ]';
+      dots++;
+    }, 400);
+    return interval;
+  }
+
+  async function tiktokDownload(url) {
+    const api = `https://tikwm.com/api/?url=${encodeURIComponent(url)}`;
+    const res = await fetch(api);
+    const data = await res.json();
+    if(!data || !data.data) throw new Error("TikTok invalid/private");
+    const video = data.data.play || data.data.hdplay || data.data.wmplay;
+    if(!video) throw new Error("no video link");
+    return { title: data.data.title || "TikTok by IBNU", downloadUrl: video, thumbnail: data.data.cover };
+  }
+  async function instagramDownload(url) {
+    const form = new URLSearchParams();
+    form.append('q', url);
+    form.append('t', 'media');
+    const resp = await fetch('https://saveig.app/api/ajaxSearch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: form
+    });
+    const json = await resp.json();
+    if(!json.data || !json.data.length) throw new Error("IG: gagal extract");
+    let videoUrl = null;
+    for(let item of json.data) if(item.video_url) { videoUrl = item.video_url; break; }
+    if(!videoUrl) throw new Error("bukan video / reels");
+    return { title: "Instagram Video", downloadUrl: videoUrl, thumbnail: json.data[0]?.thumbnail };
+  }
+  async function youtubeDownload(url) {
+    const ytApi = "https://yt5s.b-cdn.net/api/ajaxSearch";
+    const params = new URLSearchParams();
+    params.append('q', url);
+    params.append('vt', 'mp4');
+    const res = await fetch(ytApi, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params });
+    const result = await res.json();
+    if(!result.links?.mp4) throw new Error("YT: video tidak ditemukan");
+    let dl = result.links.mp4['360'] || result.links.mp4['720'] || result.links.mp4['480'] || Object.values(result.links.mp4)[0];
+    if(!dl) throw new Error("gagal ambil stream");
+    return { title: result.title || "YouTube by IBNU", downloadUrl: dl, thumbnail: result.thumbnail };
+  }
+
+  processBtn.addEventListener('click', async () => {
+    const rawUrl = urlInput.value.trim();
+    if(!rawUrl) {
+      playSound('error');
+      resultArea.innerHTML = `<div style="color:#ff99cc;">❌ URL kosong, isi link estetik dulu!</div>`;
+      return;
+    }
+    const interval = setLoadingUI();
+    playSound('click');
+    try {
+      let data;
+      if(currentPlatform === 'tiktok') data = await tiktokDownload(rawUrl);
+      else if(currentPlatform === 'instagram') data = await instagramDownload(rawUrl);
+      else data = await youtubeDownload(rawUrl);
+      clearInterval(interval);
+      playSound('success');
+      resultArea.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="background:linear-gradient(135deg, #ff66cc30, #0a7eff30); padding:6px 15px; border-radius:40px; align-self:flex-start; border-left:3px solid #ff66cc;">✨ IBNU ESTHETIC • ${currentPlatform.toUpperCase()}</div>
+          <div><strong>🌸 ${data.title.substring(0, 70)}</strong></div>
+          ${data.thumbnail ? `<img src="${data.thumbnail}" class="preview-media" style="max-height:260px; object-fit:cover;" onerror="this.style.display='none'">` : ''}
+          <a href="${data.downloadUrl}" class="download-glow" download target="_blank">💖 DOWNLOAD VIDEO NO WATERMARK 💖</a>
+          <video controls width="100%" style="border-radius: 26px; margin-top: 8px; box-shadow:0 0 20px #ff66cc40;" src="${data.downloadUrl}"></video>
+        </div>
+      `;
+    } catch(err) {
+      clearInterval(interval);
+      playSound('error');
+      resultArea.innerHTML = `<div style="color:#ff88aa;">❌ ERROR: ${err.message}<br>Cek link atau coba platform lain.</div>`;
+    }
+  });
+
+  attachSoundToClicks();
+  if(banner) banner.addEventListener('mouseenter', () => { playSound('click'); });
+</script>
+</body>
+</html>
